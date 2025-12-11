@@ -33,7 +33,6 @@ export default function MultiImageCompare() {
 
   useEffect(() => {
     // lazy load model in background so classify is faster later
-    let mounted = true;
     (async () => {
       try {
         modelRef.current = await mobilenet.load();
@@ -42,7 +41,6 @@ export default function MultiImageCompare() {
       }
     })();
     return () => {
-      mounted = false;
       // revoke object URLs
       images.forEach((it) => URL.revokeObjectURL(it.url));
     };
