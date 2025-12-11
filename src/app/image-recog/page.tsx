@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import * as mobilenet from "@tensorflow-models/mobilenet";
 import "@tensorflow/tfjs";
+import Image from "next/image";
 
 type ImageItem = {
   id: number;
@@ -26,7 +27,6 @@ export default function MultiImageCompare() {
     {}
   );
   const [loading, setLoading] = useState(false);
-  const [modelLoaded, setModelLoaded] = useState(false);
   const imgRefs = useRef<Record<number, HTMLImageElement | null>>({});
   const zoneRef = useRef<HTMLDivElement | null>(null);
   const modelRef = useRef<mobilenet.MobileNet | null>(null);
@@ -37,7 +37,6 @@ export default function MultiImageCompare() {
     (async () => {
       try {
         modelRef.current = await mobilenet.load();
-        if (mounted) setModelLoaded(true);
       } catch (e) {
         console.error("Model load error:", e);
       }
@@ -116,7 +115,6 @@ export default function MultiImageCompare() {
     try {
       if (!modelRef.current) {
         modelRef.current = await mobilenet.load();
-        setModelLoaded(true);
       }
       for (const img of images) {
         const el = imgRefs.current[img.id];
@@ -270,8 +268,10 @@ export default function MultiImageCompare() {
                 }
                 bg-[#0d0101]`}
             >
-              <img
-                ref={(el) => (imgRefs.current[img.id] = el)}
+              <Image
+                ref={(el) => {
+                                imgRefs.current[img.id] = el;
+                            }}
                 src={img.url}
                 alt="uploaded"
                 className="w-full h-48 object-cover"
@@ -401,7 +401,7 @@ export default function MultiImageCompare() {
                 <div key={cls} className="text-sm text-gray-200 mb-1">
                   <strong className="text-xs text-blue-300 mr-2">{cls}:</strong>
                   <span className="text-xs text-gray-400">
-                    present: [{(info as any).presentIn.join(", ")}]
+                    present: [{(info).presentIn.join(", ")}]
                   </span>
                 </div>
               ))

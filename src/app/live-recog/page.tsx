@@ -83,7 +83,7 @@ export default function LiveRecognition() {
 
   useEffect(() => {
     runDetection();
-  }, []);
+  }, [runDetection]);
 
   return (
     <div className="flex min-h-screen justify-center bg-zinc-50 font-sans dark:bg-black">

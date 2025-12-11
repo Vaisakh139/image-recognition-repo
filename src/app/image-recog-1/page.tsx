@@ -4,6 +4,7 @@
 import * as cocoSsd from "@tensorflow-models/coco-ssd";
 
 import "@tensorflow/tfjs";
+import Image from "next/image";
 import { useState, useRef } from "react";
 
 // interface Prediction {
@@ -104,7 +105,7 @@ function ImageRecognition() {
               : "border-2 border-gray-500"
           }`}
         >
-          <img
+          <Image
             ref={imgRef}
             src={imageUrl}
             alt="Uploaded preview"
@@ -120,7 +121,7 @@ function ImageRecognition() {
                 Predictions:
               </h2>
               <ul className="list-disc pl-5 text-white">
-                {predictions.map((pred: any, index: number) => (
+                {predictions.map((pred: cocoSsd.DetectedObject, index: number) => (
                   <li key={index}>{pred.class}</li>
                 ))}
               </ul>
